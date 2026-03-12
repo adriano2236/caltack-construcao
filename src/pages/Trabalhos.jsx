@@ -17,16 +17,6 @@ function Trabalhos() {
 
         <h1>Nossos Trabalhos</h1>
 
-        <div className="story left">
-          <h3>Construímos mais que obras. Construímos confiança.</h3>
-          <p>
-            Cada projeto começa com planejamento estratégico, passa por execução
-            rigorosa e termina com entrega impecável. Não entregamos apenas
-            estruturas — entregamos segurança, valorização e tranquilidade para
-            sua família.
-          </p>
-        </div>
-
         <div className="obras">
           <div className="obra">
             <img src="/obra1.jpg" alt="" loading="lazy" />
@@ -56,16 +46,9 @@ function Trabalhos() {
         <h2>Imóveis para Venda</h2>
         <p>Em breve novos projetos disponíveis para comercialização.</p>
       </div>
-      <div className="story right">
-        <h3>Seu sonho merece padrão elevado.</h3>
-        <p>
-          Trabalhamos com compromisso real, prazos cumpridos e acabamento de
-          alto nível. Nossa missão é transformar sua ideia em um projeto sólido,
-          duradouro e valorizado no mercado. Fale conosco e comece hoje mesmo.
-        </p>
-      </div>
     </div>
   );
 }
 
 export default Trabalhos;
+
