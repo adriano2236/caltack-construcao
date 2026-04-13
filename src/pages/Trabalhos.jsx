@@ -19,27 +19,27 @@ function Trabalhos() {
 
         <div className="obras">
           <div className="obra">
-            <img src="/obra1.jpg" alt="" loading="lazy" />
+            <img src="/obra1.jpg" alt="Obra 1" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra2.jpg" alt="" loading="lazy" />
+            <img src="/obra2.jpg" alt="Obra 2" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra3.jpg" alt="" loading="lazy" />
+            <img src="/obra3.jpg" alt="Obra 3" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra4.jpg" alt="" loading="lazy" />
+            <img src="/obra4.jpg" alt="Obra 4" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra5.jpg" alt="" loading="lazy" />
+            <img src="/obra5.jpg" alt="Obra 5" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra6.jpg" alt="" loading="lazy" />
+            <img src="/obra6.jpg" alt="Obra 6" loading="lazy" />
           </div>
         </div>
 
