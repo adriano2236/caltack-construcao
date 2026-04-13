@@ -29,7 +29,7 @@ function Footer() {
         </div>
 
         <div className="social">
-          <a href="https://wa.me/5554999999999" target="_blank">
+          <a href="https://wa.me/5554999999999" target="_blank" rel="noopener noreferrer">
             <img src="/icon-whatsapp.png" alt="WhatsApp" />
           </a>
           <a

@@ -15,11 +15,11 @@ function Header() {
 
       {open && (
         <nav className="menu">
-          <Link to="/">Início</Link>
-          <Link to="/servicos">Serviços</Link>
-          <Link to="/quem-somos">Quem Somos</Link>
-          <Link to="/diferencial">Diferencial</Link>
-          <Link to="/trabalhos">Trabalhos</Link>
+          <Link to="/" onClick={() => setOpen(false)}>Início</Link>
+          <Link to="/servicos" onClick={() => setOpen(false)}>Serviços</Link>
+          <Link to="/quem-somos" onClick={() => setOpen(false)}>Quem Somos</Link>
+          <Link to="/diferencial" onClick={() => setOpen(false)}>Diferencial</Link>
+          <Link to="/trabalhos" onClick={() => setOpen(false)}>Trabalhos</Link>
         </nav>
       )}
     </header>
