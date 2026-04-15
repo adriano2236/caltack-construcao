@@ -13,12 +13,21 @@
   cursor: pointer;
   transition: 0.3s;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+  color: inherit;
+  border: none;
 }
 
 /* Efeito hover profissional */
 .card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Accessibility: visible focus for keyboard navigation */
+.card:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
 }
 
 /* IMAGEM */
@@ -34,17 +43,6 @@
   font-size: 20px;
   font-weight: 600;
   color: #222;
-}
-
-.card {
-  text-decoration: none; /* tira linha do link */
-  color: inherit; /* mantém cor normal */
-  border: none; /* remove borda */
-}
-
-.card:focus,
-.card:active {
-  outline: none; /* remove contorno azul */
 }
 
 /* DESKTOP */
@@ -105,6 +103,7 @@
   margin-top: 15px;
   font-weight: 600;
   color: #000;
+  transition: transform 0.2s ease;
 }
 
 /* HOVER PREMIUM */

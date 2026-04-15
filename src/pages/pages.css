@@ -1,15 +1,45 @@
+/* ===== PAGE LAYOUT ===== */
+
 .page-content {
-  color: #f5f5f5; /* branco suave (melhor leitura) */
+  color: #f5f5f5;
   padding: 40px 20px;
-  border-radius: 10px;
+  border-radius: 12px;
   max-width: 700px;
+  width: 100%;
   text-align: center;
 
-  background: rgba(0, 0, 0, 0.35); /* leve fundo escuro */
-  backdrop-filter: blur(2px); /* efeito glass leve */
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px); /* Safari support */
 
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); /* melhora contraste */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
+
+/* ===== BACK BUTTON ===== */
+
+.page-content button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f5f5f5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.page-content button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateX(-3px);
+}
+
+.page-content button:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* ===== FULL-SCREEN BACKGROUND ===== */
 
 .page-bg {
   min-height: 100vh;
@@ -21,6 +51,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 20px; /* prevent content from touching viewport edges */
 }
 
 /* ===== GRID PROFISSIONAL CENTRAL ===== */
@@ -28,7 +59,7 @@
 .obras {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 20px;
 
   max-width: 750px;
   margin: 30px auto;
@@ -46,36 +77,40 @@
 
 .obra img {
   width: 100%;
-  height: 155px;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: 8px;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .obra img:hover {
   transform: scale(1.03);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
+
+/* ===== STORY SECTIONS ===== */
 
 .trabalhos-section .story {
   position: absolute;
-  width: 200px; /* maior área */
+  width: 200px;
   color: #ffffff;
   text-align: center;
   padding: 20px;
-  line-height: 1.4;
+  line-height: 1.5;
 
-  /* destaque visual */
   backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px); /* Safari support */
   border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .trabalhos-section .story h3 {
-  font-size: 36px;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
   margin-bottom: 14px;
   font-weight: 900;
   letter-spacing: 0.7px;
 
-  color: #d4af37 !important; /* 👈 força dourado */
+  color: #d4af37;
 
   text-shadow:
     0 0 4px rgba(212, 175, 55, 0.8),
@@ -83,11 +118,9 @@
     0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
-/* posições */
-
 .trabalhos-section .story p {
-  font-size: 18px;
-  color: #f5e6b3; /* dourado claro suave */
+  font-size: clamp(0.9rem, 2vw, 1.125rem);
+  color: #f5e6b3;
 
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
@@ -103,23 +136,52 @@
 /* Esquerda */
 .trabalhos-section .left {
   position: absolute;
-  left: 80px; /* mais para dentro */
-  top: 55%; /* um pouco mais abaixo */
+  left: 80px;
+  top: 55%;
   transform: translateY(-50%);
 }
 
 /* Direita */
 .trabalhos-section .right {
   position: absolute;
-  right: 80px; /* mais para dentro */
-  top: 55%; /* alinhado */
+  right: 80px;
+  top: 55%;
   transform: translateY(-50%);
 }
 
+/* ===== RESPONSIVE ===== */
+
+/* Tablet: tighten story positioning */
+@media (max-width: 1024px) {
+  .trabalhos-section .left {
+    left: 20px;
+  }
+
+  .trabalhos-section .right {
+    right: 20px;
+  }
+
+  .trabalhos-section .story {
+    width: 160px;
+    padding: 14px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 768px) {
+  .page-content {
+    padding: 30px 16px;
+    border-radius: 10px;
+  }
+
+  .obras {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
   .trabalhos-section .left,
   .trabalhos-section .right {
-    position: static; /* 👈 remove absolute */
+    position: static;
     transform: none;
     left: auto;
     right: auto;
@@ -128,9 +190,38 @@
     margin: 20px 0;
   }
 
+  .trabalhos-section .story {
+    width: 100%;
+    max-width: 400px;
+  }
+
   .trabalhos-section {
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .obras {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .obra {
+    max-width: 280px;
+  }
+
+  .page-content {
+    padding: 24px 14px;
+  }
+
+  .page-content h1 {
+    font-size: 1.4rem;
+  }
+
+  .page-content h2 {
+    font-size: 1.15rem;
   }
 }

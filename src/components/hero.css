@@ -10,14 +10,20 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 100px;
+  padding: 60px 20px;
 }
 
 .hero h1 {
-  font-size: 28px;
+  font-size: clamp(1.4rem, 4vw, 1.75rem);
   margin-bottom: 10px;
 }
 
 .hero p {
-  font-size: 16px;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 80px 40px;
+  }
 }
