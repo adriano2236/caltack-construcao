@@ -9,19 +9,22 @@ function Header() {
     <header className="header">
       <h2 className="logo">Empresa</h2>
 
-      <div className="menuIcon" onClick={() => setOpen(!open)}>
+      <button
+        className="menuIcon"
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Fechar menu" : "Abrir menu"}
+        aria-expanded={open}
+      >
         ☰
-      </div>
+      </button>
 
-      {open && (
-        <nav className="menu">
-          <Link to="/">Início</Link>
-          <Link to="/servicos">Serviços</Link>
-          <Link to="/quem-somos">Quem Somos</Link>
-          <Link to="/diferencial">Diferencial</Link>
-          <Link to="/trabalhos">Trabalhos</Link>
-        </nav>
-      )}
+      <nav className={`menu ${open ? "menu-open" : ""}`}>
+        <Link to="/" onClick={() => setOpen(false)}>Início</Link>
+        <Link to="/servicos" onClick={() => setOpen(false)}>Serviços</Link>
+        <Link to="/quem-somos" onClick={() => setOpen(false)}>Quem Somos</Link>
+        <Link to="/diferencial" onClick={() => setOpen(false)}>Diferencial</Link>
+        <Link to="/trabalhos" onClick={() => setOpen(false)}>Trabalhos</Link>
+      </nav>
     </header>
   );
 }
