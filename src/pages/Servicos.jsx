@@ -5,7 +5,7 @@ function Servicos() {
   const navigate = useNavigate();
 
   return (
-    <div className="page-bg" style={{ backgroundImage: "url('/obra4.jpg')" }}>
+    <div className="page-bg" style={{ backgroundImage: `url('${import.meta.env.BASE_URL}obra4.jpg')` }}>
       <div className="page-content">
         <button onClick={() => navigate("/")}>← Voltar</button>
 

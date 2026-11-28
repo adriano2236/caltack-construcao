@@ -8,7 +8,7 @@ function Whatsapp() {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <img src="/icon-whatsapp.png" alt="WhatsApp" />
+      <img src={`${import.meta.env.BASE_URL}icon-whatsapp.png`} alt="WhatsApp" />
     </a>
   );
 }

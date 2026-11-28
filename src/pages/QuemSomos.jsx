@@ -5,7 +5,7 @@ function QuemSomos() {
   const navigate = useNavigate();
 
   return (
-    <div className="page-bg" style={{ backgroundImage: "url('/obra5.jpg')" }}>
+    <div className="page-bg" style={{ backgroundImage: `url('${import.meta.env.BASE_URL}obra5.jpg')` }}>
       <div className="page-content">
         <button onClick={() => navigate("/")}>← Voltar</button>
 

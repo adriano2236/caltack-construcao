@@ -9,7 +9,7 @@ function Diferencial() {
       className="page-bg"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/obra6.jpg')",
+          `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('${import.meta.env.BASE_URL}obra6.jpg')`,
       }}
     >
       <div className="page-content">
