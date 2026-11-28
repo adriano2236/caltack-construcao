@@ -9,7 +9,6 @@ function Header() {
 
   function closeMenu() {
     setOpen(false);
-    menuButton.current.focus();
   }
 
   useEffect(() => {
@@ -17,7 +16,8 @@ function Header() {
 
     function handleKeyDown(event) {
       if (event.key === "Escape" && !event.defaultPrevented) {
-        closeMenu();
+        setOpen(false);
+        menuButton.current.focus();
       }
     }
 
