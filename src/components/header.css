@@ -13,20 +13,35 @@
 }
 
 .menuIcon {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font-size: 24px;
   cursor: pointer;
 }
 
-.menu {
-  position: fixed; /* antes era absolute */
-  top: 60px;
+.menuIcon:focus-visible,
+.menu a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.menu:not([hidden]) {
+  position: absolute;
+  top: 100%;
   right: 10px;
+  box-sizing: border-box;
+  max-width: calc(100% - 20px);
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
   background: #222;
   padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  z-index: 9999; /* faz ficar na frente */
+  z-index: 9999;
 }
 
 .menu a {
