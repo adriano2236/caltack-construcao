@@ -30,21 +30,21 @@ function Footer() {
 
         <div className="social">
           <a href="https://wa.me/5554999999999" target="_blank">
-            <img src="/icon-whatsapp.png" alt="WhatsApp" />
+            <img src={`${import.meta.env.BASE_URL}icon-whatsapp.png`} alt="WhatsApp" />
           </a>
           <a
             href="https://www.instagram.com/accounts/login/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src="/icon-instagram.png" alt="Instagram" />
+            <img src={`${import.meta.env.BASE_URL}icon-instagram.png`} alt="Instagram" />
           </a>
           <a
             href="https://www.facebook.com/login/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src="/icon-facebook.png" alt="Facebook" />
+            <img src={`${import.meta.env.BASE_URL}icon-facebook.png`} alt="Facebook" />
           </a>
         </div>
       </div>

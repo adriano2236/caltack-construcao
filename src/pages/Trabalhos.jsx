@@ -9,7 +9,7 @@ function Trabalhos() {
       className="page-bg trabalhos-section"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/obra2.jpg')",
+          `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('${import.meta.env.BASE_URL}obra2.jpg')`,
       }}
     >
       <div className="page-content">
@@ -19,27 +19,27 @@ function Trabalhos() {
 
         <div className="obras">
           <div className="obra">
-            <img src="/obra1.jpg" alt="" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}obra1.jpg`} alt="" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra2.jpg" alt="" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}obra2.jpg`} alt="" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra3.jpg" alt="" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}obra3.jpg`} alt="" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra4.jpg" alt="" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}obra4.jpg`} alt="" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra5.jpg" alt="" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}obra5.jpg`} alt="" loading="lazy" />
           </div>
 
           <div className="obra">
-            <img src="/obra6.jpg" alt="" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}obra6.jpg`} alt="" loading="lazy" />
           </div>
         </div>
 

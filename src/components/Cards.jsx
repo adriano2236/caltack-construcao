@@ -1,24 +1,25 @@
+import { Link } from "react-router-dom";
 import "./cards.css";
 
 function Cards() {
   return (
     <section className="cards">
-      <a className="card" href="/servicos">
-        <img src="/obra4.jpg" alt="Serviços" loading="lazy" />
+      <Link className="card" to="/servicos">
+        <img src={`${import.meta.env.BASE_URL}obra4.jpg`} alt="Serviços" loading="lazy" />
         <h3>Nossos Serviços</h3>
-      </a>
+      </Link>
 
-      <a className="card" href="/quem-somos">
-        <img src="/obra5.jpg" alt="Quem Somos" loading="lazy" />
+      <Link className="card" to="/quem-somos">
+        <img src={`${import.meta.env.BASE_URL}obra5.jpg`} alt="Quem Somos" loading="lazy" />
         <h3>Quem Somos</h3>
-      </a>
+      </Link>
 
-      <a className="card" href="/diferencial">
-        <img src="/obra6.jpg" alt="Diferencial" loading="lazy" />
+      <Link className="card" to="/diferencial">
+        <img src={`${import.meta.env.BASE_URL}obra6.jpg`} alt="Diferencial" loading="lazy" />
         <h3>Nosso Diferencial</h3>
-      </a>
-      <a className="card destaque" href="/trabalhos">
-        <img src="/obra2.jpg" alt="Trabalhos" loading="lazy" />
+      </Link>
+      <Link className="card destaque" to="/trabalhos">
+        <img src={`${import.meta.env.BASE_URL}obra2.jpg`} alt="Trabalhos" loading="lazy" />
 
         <div className="card-text">
           <h3>Projetos e Obras</h3>
@@ -38,7 +39,7 @@ function Cards() {
 
           <span className="ver-mais">Ver projetos →</span>
         </div>
-      </a>
+      </Link>
     </section>
   );
 }
