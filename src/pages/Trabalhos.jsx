@@ -15,7 +15,8 @@ function Trabalhos() {
       <div className="page-content">
         <button onClick={() => navigate("/")}>← Voltar</button>
 
-        <h1>Nossos Trabalhos</h1>
+        <h1>Galeria de projetos</h1>
+        <p>Imagens ilustrativas para este projeto de demonstração.</p>
 
         <div className="obras">
           <div className="obra">
@@ -42,9 +43,6 @@ function Trabalhos() {
             <img src={`${import.meta.env.BASE_URL}obra6.jpg`} alt="" loading="lazy" />
           </div>
         </div>
-
-        <h2>Imóveis para Venda</h2>
-        <p>Em breve novos projetos disponíveis para comercialização.</p>
       </div>
     </div>
   );

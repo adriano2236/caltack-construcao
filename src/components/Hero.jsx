@@ -4,7 +4,7 @@ function Hero() {
   return (
     <section className="hero">
       <h1>Construindo o futuro com qualidade</h1>
-      <p>Projetos profissionais • Qualidade • Confiança</p>
+      <p>Site demonstrativo de uma construtora fictícia</p>
     </section>
   );
 }

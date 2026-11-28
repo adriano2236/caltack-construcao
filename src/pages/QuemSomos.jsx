@@ -12,13 +12,8 @@ function QuemSomos() {
         <h1>Quem Somos</h1>
 
         <p>
-          Somos uma empresa dedicada à construção civil, com foco em qualidade,
-          confiança e compromisso com nossos clientes.
-        </p>
-
-        <p>
-          Nossa trajetória é marcada por trabalho sério, evolução constante e
-          projetos realizados com responsabilidade e profissionalismo.
+          Caltack Construção é uma marca fictícia criada para demonstrar um site
+          institucional de construção civil em um portfólio de desenvolvimento web.
         </p>
       </div>
     </div>

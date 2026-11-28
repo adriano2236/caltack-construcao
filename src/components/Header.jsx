@@ -27,7 +27,7 @@ function Header() {
 
   return (
     <header className="header">
-      <h2 className="logo">Empresa</h2>
+      <h2 className="logo">Caltack Construção</h2>
 
       <button
         ref={menuButton}
