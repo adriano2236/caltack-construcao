@@ -5,7 +5,6 @@ import Hero from "./components/Hero";
 import Cards from "./components/Cards";
 import Footer from "./components/Footer";
 const Trabalhos = lazy(() => import("./pages/Trabalhos"));
-import Whatsapp from "./components/Whatsapp";
 const Servicos = lazy(() => import("./pages/Servicos"));
 const QuemSomos = lazy(() => import("./pages/QuemSomos"));
 const Diferencial = lazy(() => import("./pages/Diferencial"));
@@ -38,7 +37,6 @@ function Home() {
     <>
       <Hero />
       <Cards />
-      <Whatsapp />
     </>
   );
 }

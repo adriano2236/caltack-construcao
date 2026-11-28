@@ -12,9 +12,8 @@ function Servicos() {
         <h1>Nossos Serviços</h1>
 
         <p>
-          Trabalhamos com construção, reformas, acabamento e projetos completos.
-          Nosso foco é qualidade, segurança e satisfação do cliente, garantindo
-          resultados duradouros e eficientes.
+          O catálogo fictício reúne exemplos de serviços de construção, reforma
+          e acabamento para projetos residenciais e comerciais.
         </p>
       </div>
     </div>

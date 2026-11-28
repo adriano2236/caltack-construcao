@@ -25,16 +25,13 @@ function Cards() {
           <h3>Projetos e Obras</h3>
 
           <p>
-            Explore nossos projetos concluídos, obras em andamento e imóveis
-            prontos para venda. Cada trabalho representa nossa evolução,
-            qualidade de execução e compromisso com resultados reais.
+            Veja uma galeria ilustrativa de projetos residenciais e comerciais.
           </p>
 
           <ul className="mini-lista">
-            <li>✔ Obras já finalizadas</li>
-            <li>✔ Projetos em andamento</li>
-            <li>✔ Imóveis disponíveis para venda</li>
-            <li>✔ Evolução dos nossos trabalhos</li>
+            <li>✔ Construções residenciais</li>
+            <li>✔ Edificações comerciais</li>
+            <li>✔ Reformas e acabamentos</li>
           </ul>
 
           <span className="ver-mais">Ver projetos →</span>

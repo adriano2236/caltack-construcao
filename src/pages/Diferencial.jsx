@@ -18,13 +18,8 @@ function Diferencial() {
         <h1>Nosso Diferencial</h1>
 
         <p>
-          Nosso diferencial está na qualidade do serviço, no compromisso com
-          prazos e na transparência com o cliente durante todo o processo.
-        </p>
-
-        <p>
-          Trabalhamos com materiais de qualidade, mão de obra especializada e
-          foco total na satisfação do cliente.
+          A proposta da construtora fictícia destaca planejamento, comunicação
+          clara e atenção à qualidade em cada etapa de uma obra.
         </p>
       </div>
     </div>
