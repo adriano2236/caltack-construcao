@@ -39,7 +39,7 @@ function App() {
   useLayoutEffect(() => {
     if (
       previousLocation.current !== location &&
-      previousLocation.current.pathname === "/" &&
+      (previousLocation.current.pathname !== location.pathname || location.pathname === "/") &&
       navigationType !== "POP"
     ) {
       window.scrollTo({ top: 0, behavior: "instant" });

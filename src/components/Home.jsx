@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiAward, FiClipboard, FiShield, FiTarget } from "react-icons/fi";
 import Hero from "./Hero";
 import Cards from "./Cards";
+import Footer from "./Footer";
 import "./home.css";
 
 const pillars = [
@@ -17,37 +18,6 @@ function GalleryLink({ children }) {
     <Link className="home-gallery-link" to="/trabalhos">
       {children} <FiArrowRight aria-hidden="true" />
     </Link>
-  );
-}
-
-function HomeFooter() {
-  return (
-    <footer className="home-footer">
-      <div className="home-container">
-        <div className="home-footer__content">
-          <div>
-            <Link className="site-brand" to="/">
-              <span className="site-brand__mark" aria-hidden="true">C</span>
-              <span>
-                <strong>Caltack</strong>
-                <span className="site-brand__subtitle">Construção</span>
-              </span>
-            </Link>
-            <p>Projeto fictício de demonstração para portfólio.</p>
-          </div>
-          <nav aria-label="Rodapé">
-            <ul>
-              <li><Link to="/">Início</Link></li>
-              <li><Link to="/servicos">Serviços</Link></li>
-              <li><Link to="/quem-somos">Quem Somos</Link></li>
-              <li><Link to="/diferencial">Diferencial</Link></li>
-              <li><Link to="/trabalhos">Galeria de projetos</Link></li>
-            </ul>
-          </nav>
-        </div>
-        <small>© {new Date().getFullYear()} Caltack Construção</small>
-      </div>
-    </footer>
   );
 }
 
@@ -103,7 +73,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <HomeFooter />
+      <Footer />
     </div>
   );
 }

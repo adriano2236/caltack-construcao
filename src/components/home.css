@@ -54,8 +54,7 @@
 }
 
 .home-card-grid,
-.home-pillars,
-.home-footer ul {
+.home-pillars {
   padding: 0;
   list-style: none;
 }
@@ -177,13 +176,12 @@
   background: #edbe73;
 }
 
-.home-container a:focus-visible {
+main .home-container a:focus-visible {
   outline: 2px solid #946219;
   outline-offset: 3px;
 }
 
-.home-project a:focus-visible,
-.home-footer a:focus-visible {
+main .home-project a:focus-visible {
   outline-color: var(--ivory);
 }
 
@@ -216,8 +214,7 @@
   background: #e9e2d6;
 }
 
-.home-cta__inner,
-.home-footer__content {
+.home-cta__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -227,50 +224,6 @@
 
 .home-cta__inner {
   padding-block: clamp(1.75rem, 5vw, 3.25rem);
-}
-
-.home-footer {
-  padding-block: clamp(2rem, 5vw, 3.5rem) 1.25rem;
-  border-top: 3px solid var(--gold);
-  background: var(--home-navy);
-  color: var(--ivory);
-}
-
-.home-footer p,
-.home-footer small {
-  color: var(--text-muted-on-dark);
-}
-
-.home-footer p {
-  margin: 0.85rem 0 0;
-}
-
-.home-footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.15rem;
-  margin: 0;
-}
-
-.home-footer nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: inherit;
-  text-decoration: none;
-}
-
-.home-footer nav a:hover {
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.home-footer small {
-  display: block;
-  margin-top: 1.75rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--line-on-dark);
 }
 
 @media (min-width: 700px) {

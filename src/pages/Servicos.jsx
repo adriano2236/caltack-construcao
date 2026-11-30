@@ -1,23 +1,48 @@
-import { useNavigate } from "react-router-dom";
-import "./pages.css";
+import InternalPage from "./InternalPage";
 
-function Servicos() {
-  const navigate = useNavigate();
+const services = [
+  {
+    category: "Construção",
+    title: "Obras residenciais e comerciais",
+    description: "Execução organizada em etapas, da preparação do canteiro à conclusão da obra.",
+    image: "obra2.jpg",
+  },
+  {
+    category: "Reforma",
+    title: "Adequação de espaços",
+    description: "Intervenções em ambientes existentes para melhorar sua distribuição, circulação e condições de uso.",
+    image: "obra6.jpg",
+  },
+  {
+    category: "Acabamento",
+    title: "Finalização de ambientes",
+    description: "Aplicação de revestimentos, pintura e arremates com atenção à combinação de materiais e ao uso de cada espaço.",
+    image: "obra3.jpg",
+  },
+];
 
+export default function Servicos() {
   return (
-    <div className="page-bg" style={{ backgroundImage: `url('${import.meta.env.BASE_URL}obra4.jpg')` }}>
-      <div className="page-content">
-        <button onClick={() => navigate("/")}>← Voltar</button>
-
-        <h1>Nossos Serviços</h1>
-
-        <p>
-          O catálogo fictício reúne exemplos de serviços de construção, reforma
-          e acabamento para projetos residenciais e comerciais.
-        </p>
-      </div>
-    </div>
+    <InternalPage
+      title="Nossos Serviços"
+      description="Conheça o catálogo demonstrativo de construção, reforma e acabamento para projetos residenciais e comerciais."
+      image="obra4.jpg"
+    >
+      <section className="internal-wrap internal-section" aria-labelledby="service-categories">
+        <h2 id="service-categories">Serviços por categoria</h2>
+        <ul className="internal-grid">
+          {services.map(({ category, title, description, image }) => (
+            <li className="internal-card" key={category}>
+              <img src={import.meta.env.BASE_URL + image} alt="" loading="lazy" />
+              <div className="internal-card__body">
+                <p className="internal-category">{category}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </InternalPage>
   );
 }
-
-export default Servicos;

@@ -1,8 +1,23 @@
 # Caltack Construção — modernização do portfólio
 
+## Etapa 3
+
+Implementada na branch `feat/modernizacao-portfolio-v2` a partir de `eb1e7b4`. Aguardando aprovação visual e autorização para push.
+
+- Serviços apresenta três categorias com imagens e descrições. Quem Somos ganhou apresentação institucional, missão, visão e valores. Nosso Diferencial detalha qualidade, segurança, planejamento e compromisso.
+- Trabalhos mantém as seis imagens do acervo ilustrativo. Os filtros usam categorias definidas pelo conteúdo visível das imagens e atualizam a contagem de resultados.
+- O rodapé aprovado na Etapa 2 passou a ser compartilhado por todas as rotas. A apresentação da página inicial e o cabeçalho foram preservados.
+- O formulário de orçamento segue pendente. As dependências e as configurações de publicação foram preservadas.
+
+### Validação da Etapa 3
+
+- `npm run lint`, `npm run build` e `npm run build -- --mode github-pages` passaram.
+- As cinco rotas foram verificadas no Chromium em ambos os builds locais, nas larguras de 320, 360, 430, 600, 768, 850, 1024 e 1440 px. As imagens carregaram, o rodapé apareceu uma vez por rota e não houve rolagem horizontal.
+- Em 360 e 1440 px, foram verificados os links do menu, o retorno ao início, a navegação pelo rodapé e os filtros da galeria, incluindo acionamento por teclado, estado selecionado, contagem e retorno a “Todos”.
+
 ## Etapa 2
 
-Implementada na branch `feat/modernizacao-portfolio-v2` a partir de `01f4880`. Aguardando aprovação visual e autorização para push.
+Implementada a partir de `01f4880` e enviada à branch `feat/modernizacao-portfolio-v2` no commit `eb1e7b4`. Aprovada visualmente no PC Cooper.
 
 - A página inicial ganhou apresentação institucional, três cards com as imagens originais e links para as páginas internas, uma seção reformulada de Projetos e Obras e uma chamada para a galeria.
 - Os quatro pilares são qualidade, segurança, planejamento e compromisso. O novo rodapé da página inicial usa azul-escuro e dourado, com marca, navegação e identificação de projeto demonstrativo.
