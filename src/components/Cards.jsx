@@ -1,44 +1,47 @@
 import { Link } from "react-router-dom";
-import "./cards.css";
+import { FiArrowUpRight } from "react-icons/fi";
 
-function Cards() {
+const cards = [
+  {
+    title: "Nossos Serviços",
+    description: "Construção, reforma e acabamento para ambientes residenciais e comerciais.",
+    image: "obra4.jpg",
+    path: "/servicos",
+    action: "Ver serviços",
+  },
+  {
+    title: "Quem Somos",
+    description: "Conheça a proposta da Caltack e a identidade por trás deste projeto institucional.",
+    image: "obra5.jpg",
+    path: "/quem-somos",
+    action: "Conhecer a Caltack",
+  },
+  {
+    title: "Nosso Diferencial",
+    description: "Planejamento, comunicação clara e atenção à qualidade em cada etapa da obra.",
+    image: "obra6.jpg",
+    path: "/diferencial",
+    action: "Ver o diferencial",
+  },
+];
+
+export default function Cards() {
   return (
-    <section className="cards">
-      <Link className="card" to="/servicos">
-        <img src={`${import.meta.env.BASE_URL}obra4.jpg`} alt="Serviços" loading="lazy" />
-        <h3>Nossos Serviços</h3>
-      </Link>
-
-      <Link className="card" to="/quem-somos">
-        <img src={`${import.meta.env.BASE_URL}obra5.jpg`} alt="Quem Somos" loading="lazy" />
-        <h3>Quem Somos</h3>
-      </Link>
-
-      <Link className="card" to="/diferencial">
-        <img src={`${import.meta.env.BASE_URL}obra6.jpg`} alt="Diferencial" loading="lazy" />
-        <h3>Nosso Diferencial</h3>
-      </Link>
-      <Link className="card destaque" to="/trabalhos">
-        <img src={`${import.meta.env.BASE_URL}obra2.jpg`} alt="Trabalhos" loading="lazy" />
-
-        <div className="card-text">
-          <h3>Projetos e Obras</h3>
-
-          <p>
-            Veja uma galeria ilustrativa de projetos residenciais e comerciais.
-          </p>
-
-          <ul className="mini-lista">
-            <li>✔ Construções residenciais</li>
-            <li>✔ Edificações comerciais</li>
-            <li>✔ Reformas e acabamentos</li>
-          </ul>
-
-          <span className="ver-mais">Ver projetos →</span>
-        </div>
-      </Link>
-    </section>
+    <ul className="home-card-grid">
+      {cards.map(({ title, description, image, path, action }) => (
+        <li key={path}>
+          <Link className="home-card" to={path}>
+            <img src={import.meta.env.BASE_URL + image} alt="" loading="lazy" />
+            <div className="home-card__body">
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <span className="home-card__action">
+                {action} <FiArrowUpRight aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
-
-export default Cards;
