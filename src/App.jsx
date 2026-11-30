@@ -4,6 +4,8 @@ import Header from "./components/Header";
 import Home from "./components/Home";
 import Footer from "./components/Footer";
 import WhatsAppDemo from "./components/WhatsAppDemo";
+import BackToTop from "./components/BackToTop";
+import "./polish.css";
 const Trabalhos = lazy(() => import("./pages/Trabalhos"));
 const Servicos = lazy(() => import("./pages/Servicos"));
 const QuemSomos = lazy(() => import("./pages/QuemSomos"));
@@ -11,22 +13,27 @@ const Diferencial = lazy(() => import("./pages/Diferencial"));
 import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 function SmoothScroll() {
   useEffect(() => {
-    const lenis = new Lenis({
-      // 👈 AQUI
-      duration: 1.1,
-      smoothWheel: true,
-      smoothTouch: true,
-      touchMultiplier: 1.2,
-      wheelMultiplier: 0.9,
-      lerp: 0.08,
-    });
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenis;
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+    function update() {
+      lenis?.destroy();
+      lenis = motion.matches ? undefined : new Lenis({
+        autoRaf: true,
+        duration: 1.1,
+        smoothWheel: true,
+        touchMultiplier: 1.2,
+        wheelMultiplier: 0.9,
+        lerp: 0.08,
+      });
     }
 
-    requestAnimationFrame(raf);
+    update();
+    motion.addEventListener("change", update);
+    return () => {
+      motion.removeEventListener("change", update);
+      lenis?.destroy();
+    };
   }, []);
 
   return null;
@@ -63,7 +70,10 @@ function App() {
         </Routes>
       </Suspense>
       {location.pathname !== "/" && <Footer />}
-      <WhatsAppDemo />
+      <div className="floating-actions">
+        <BackToTop />
+        <WhatsAppDemo />
+      </div>
     </>
   );
 }

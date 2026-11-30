@@ -1,8 +1,4 @@
 .whatsapp-demo {
-  position: fixed;
-  z-index: 9;
-  inset-inline-end: max(0.85rem, env(safe-area-inset-right));
-  inset-block-end: max(0.85rem, env(safe-area-inset-bottom));
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;

@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { FiArrowLeft } from "react-icons/fi";
+import useScrollEntrance from "../components/useScrollEntrance";
 import "./pages.css";
 
 export default function InternalPage({ title, description, image, children }) {
+  const mainRef = useScrollEntrance();
+
   return (
-    <main className="internal">
+    <main className="internal" ref={mainRef}>
       <div className="internal-hero">
         {image && (
           <img className="internal-hero__image" src={import.meta.env.BASE_URL + image} alt="" />

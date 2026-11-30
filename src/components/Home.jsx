@@ -5,6 +5,7 @@ import Hero from "./Hero";
 import Cards from "./Cards";
 import Footer from "./Footer";
 import CommercialSections from "./CommercialSections";
+import useScrollEntrance from "./useScrollEntrance";
 import "./home.css";
 
 const pillars = [
@@ -23,9 +24,11 @@ function GalleryLink({ children }) {
 }
 
 export default function Home() {
+  const mainRef = useScrollEntrance();
+
   return (
     <div className="home">
-      <main>
+      <main ref={mainRef}>
         <Hero />
         <section className="home-container home-section" aria-labelledby="home-intro">
           <div className="home-intro">

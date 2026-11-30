@@ -1,8 +1,24 @@
 # Caltack Construção — modernização do portfólio
 
+## Etapa 5
+
+Implementada na branch `feat/modernizacao-portfolio-v2` a partir de `74f331f`. Aguardando aprovação visual e autorização para push.
+
+- Os elementos abaixo da primeira tela recebem uma entrada discreta ao aparecer na área visível. O efeito ocorre uma vez por visita à página.
+- Cards, links e botões receberam ajustes de sombras e estados de interação. As imagens de projetos ganham uma ampliação discreta ao passar o mouse, dentro dos limites dos cards.
+- A galeria tem uma transição de abertura. Em navegadores com suporte à animação de altura do elemento `details`, o FAQ também expande e recolhe suavemente.
+- O botão “Voltar ao topo” aparece após rolar a página, fica acima do WhatsApp demonstrativo e devolve o foco à marca no cabeçalho.
+- Com movimento reduzido, as animações, o zoom e a suavização da rolagem ficam desativados. Os layouts, os fluxos aprovados e as dependências foram preservados.
+
+### Validação da Etapa 5
+
+- `npm run lint`, `npm run build` e `npm run build -- --mode github-pages` passaram.
+- No Chromium, as cinco rotas dos dois builds foram verificadas em oito larguras de 320 a 1440 px, sem rolagem horizontal. Orçamento, FAQ, WhatsApp demonstrativo e galeria passaram nos testes de regressão em 360, 768 e 1440 px.
+- Em 360, 768 e 1440 px, foram testados os efeitos de entrada, a abertura da galeria, o FAQ e o retorno ao topo com e sem movimento reduzido. Também foram conferidos o foco ao retornar ao topo e ao fechar a galeria, e a desativação do zoom por mouse com movimento reduzido.
+
 ## Etapa 4
 
-Implementada na branch `feat/modernizacao-portfolio-v2` a partir de `8fd526a`. Aguardando aprovação visual e autorização para push.
+Implementada a partir de `8fd526a` e enviada à branch `feat/modernizacao-portfolio-v2` no commit `74f331f`. Aprovada no PC Cooper.
 
 - O botão “Solicitar orçamento” do banner leva ao formulário demonstrativo na página inicial. A validação acontece no navegador, e a confirmação limpa os seis campos sem envio ou persistência das informações.
 - O botão flutuante “WhatsApp demo” explica que o atendimento comercial está indisponível. Os ícones do cabeçalho foram destacados e identificados como ilustrativos.
