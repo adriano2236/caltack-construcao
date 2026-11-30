@@ -79,20 +79,18 @@
   transition: background-color var(--transition), border-color var(--transition);
 }
 
-a.hero__button:hover {
+.hero__button:hover {
   border-color: var(--ivory);
   background: var(--ivory);
 }
 
-a.hero__button:focus-visible {
+.hero__button:focus-visible {
   outline: 2px solid var(--ivory);
   outline-offset: 3px;
 }
 
-.hero__button--quote:disabled {
-  border-color: var(--line-on-dark);
-  background: var(--steel);
-  color: var(--text-muted-on-dark);
+.hero__button--quote {
+  cursor: pointer;
 }
 
 .hero__note {

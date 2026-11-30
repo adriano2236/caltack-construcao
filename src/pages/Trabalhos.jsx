@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight, FiMaximize2, FiX } from "react-icons/fi";
 import InternalPage from "./InternalPage";
 
 const projects = [
@@ -17,6 +18,27 @@ export default function Trabalhos() {
   const [category, setCategory] = useState(all);
   const visibleProjects = category === all ? projects : projects.filter(project => project.category === category);
   const count = visibleProjects.length;
+  const dialog = useRef(null);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const photo = visibleProjects[photoIndex] ?? visibleProjects[0];
+
+  function openPhoto(index) {
+    setPhotoIndex(index);
+    dialog.current.showModal();
+  }
+
+  function movePhoto(direction) {
+    setPhotoIndex(index => (index + direction + count) % count);
+  }
+
+  function handlePhotoKey(event) {
+    if (count < 2) return;
+
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      movePhoto(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  }
 
   return (
     <InternalPage
@@ -28,16 +50,19 @@ export default function Trabalhos() {
         <h2 id="gallery-title">Referências visuais</h2>
         <div className="internal-filters" role="group" aria-label="Filtrar referências por categoria">
           {categories.map(option => (
-            <button type="button" key={option} aria-pressed={option === category} onClick={() => setCategory(option)}>
+            <button type="button" key={option} aria-pressed={option === category} onClick={() => { setCategory(option); setPhotoIndex(0); }}>
               {option}
             </button>
           ))}
         </div>
         <p className="internal-result" role="status">{count} {count === 1 ? "imagem exibida" : "imagens exibidas"}</p>
         <ul className="internal-grid" aria-label="Imagens da galeria">
-          {visibleProjects.map(({ image, category, title, alt }) => (
+          {visibleProjects.map(({ image, category, title, alt }, index) => (
             <li className="internal-card" key={image}>
-              <img src={import.meta.env.BASE_URL + image} alt={alt} loading="lazy" />
+              <button className="gallery-image-button" type="button" aria-haspopup="dialog" aria-label={`Ampliar foto: ${title}`} onClick={() => openPhoto(index)}>
+                <img src={import.meta.env.BASE_URL + image} alt={alt} loading="lazy" />
+                <span><FiMaximize2 aria-hidden="true" /></span>
+              </button>
               <div className="internal-card__body">
                 <p className="internal-category">{category}</p>
                 <h3>{title}</h3>
@@ -46,6 +71,25 @@ export default function Trabalhos() {
           ))}
         </ul>
       </section>
+
+      <dialog className="interaction-dialog gallery-dialog" ref={dialog} aria-labelledby="gallery-dialog-title" onKeyDown={handlePhotoKey} data-lenis-prevent>
+        <div className="gallery-dialog__header">
+          <h2 id="gallery-dialog-title">Foto ampliada</h2>
+          <button type="button" className="gallery-control" aria-label="Fechar foto ampliada" onClick={() => dialog.current.close()}>
+            <FiX aria-hidden="true" />
+          </button>
+        </div>
+        <img src={import.meta.env.BASE_URL + photo.image} alt={photo.alt} loading="lazy" />
+        <div className="gallery-dialog__navigation">
+          <button type="button" className="gallery-control" aria-label="Foto anterior" onClick={() => movePhoto(-1)} disabled={count < 2}>
+            <FiChevronLeft aria-hidden="true" />
+          </button>
+          <p role="status">{photo.title} · {photoIndex + 1} de {count}</p>
+          <button type="button" className="gallery-control" aria-label="Próxima foto" onClick={() => movePhoto(1)} disabled={count < 2}>
+            <FiChevronRight aria-hidden="true" />
+          </button>
+        </div>
+      </dialog>
     </InternalPage>
   );
 }

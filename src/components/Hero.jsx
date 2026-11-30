@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 import "./hero.css";
 
+function goToQuote() {
+  const heading = document.getElementById("orcamento");
+  heading.scrollIntoView({ block: "start" });
+  heading.focus({ preventScroll: true });
+}
+
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -14,7 +20,7 @@ function Hero() {
             className="hero__button hero__button--quote"
             type="button"
             aria-describedby="quote-status"
-            disabled
+            onClick={goToQuote}
           >
             Solicitar orçamento
           </button>
@@ -22,7 +28,7 @@ function Hero() {
             Conhecer projetos
           </Link>
         </div>
-        <p className="hero__note" id="quote-status">Orçamentos indisponíveis neste site demonstrativo.</p>
+        <p className="hero__note" id="quote-status">Formulário demonstrativo para simular uma solicitação de orçamento.</p>
       </div>
     </section>
   );

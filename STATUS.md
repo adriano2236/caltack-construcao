@@ -1,13 +1,29 @@
 # Caltack Construção — modernização do portfólio
 
+## Etapa 4
+
+Implementada na branch `feat/modernizacao-portfolio-v2` a partir de `8fd526a`. Aguardando aprovação visual e autorização para push.
+
+- O botão “Solicitar orçamento” do banner leva ao formulário demonstrativo na página inicial. A validação acontece no navegador, e a confirmação limpa os seis campos sem envio ou persistência das informações.
+- O botão flutuante “WhatsApp demo” explica que o atendimento comercial está indisponível. Os ícones do cabeçalho foram destacados e identificados como ilustrativos.
+- A galeria permite ampliar as fotos da categoria selecionada, navegar pelas setas ou pelos botões e fechar com Escape ou pelo botão de fechar. O foco retorna à foto de origem.
+- O FAQ reúne quatro respostas expansíveis sobre construção, reformas, planejamento e orçamento. A identidade visual e os layouts aprovados foram preservados.
+
+### Validação da Etapa 4
+
+- `npm run lint`, `npm run build` e `npm run build -- --mode github-pages` passaram.
+- As cinco rotas de ambos os builds locais foram testadas no Chromium em oito larguras de 320 a 1440 px, sem rolagem horizontal.
+- Em 360, 768 e 1440 px, foram verificados o foco ao acessar o formulário, os campos obrigatórios e inválidos, a confirmação, a limpeza dos campos, os quatro itens do FAQ, a abertura e o fechamento do WhatsApp demonstrativo e a navegação da galeria por teclado e pelos controles.
+- Durante a simulação do orçamento no navegador, não houve envio dos dados de teste nem alteração em cookies, armazenamento local ou armazenamento de sessão.
+
 ## Etapa 3
 
-Implementada na branch `feat/modernizacao-portfolio-v2` a partir de `eb1e7b4`. Aguardando aprovação visual e autorização para push.
+Implementada a partir de `eb1e7b4` e enviada à branch `feat/modernizacao-portfolio-v2` no commit `8fd526a`. Aprovada visualmente no PC Cooper.
 
 - Serviços apresenta três categorias com imagens e descrições. Quem Somos ganhou apresentação institucional, missão, visão e valores. Nosso Diferencial detalha qualidade, segurança, planejamento e compromisso.
 - Trabalhos mantém as seis imagens do acervo ilustrativo. Os filtros usam categorias definidas pelo conteúdo visível das imagens e atualizam a contagem de resultados.
 - O rodapé aprovado na Etapa 2 passou a ser compartilhado por todas as rotas. A apresentação da página inicial e o cabeçalho foram preservados.
-- O formulário de orçamento segue pendente. As dependências e as configurações de publicação foram preservadas.
+- O formulário de orçamento ficou para a Etapa 4. As dependências e as configurações de publicação foram preservadas.
 
 ### Validação da Etapa 3
 
@@ -21,7 +37,7 @@ Implementada a partir de `01f4880` e enviada à branch `feat/modernizacao-portfo
 
 - A página inicial ganhou apresentação institucional, três cards com as imagens originais e links para as páginas internas, uma seção reformulada de Projetos e Obras e uma chamada para a galeria.
 - Os quatro pilares são qualidade, segurança, planejamento e compromisso. O novo rodapé da página inicial usa azul-escuro e dourado, com marca, navegação e identificação de projeto demonstrativo.
-- Cabeçalho, marca, banner, páginas internas e dependências preservados. O formulário de orçamento segue pendente.
+- Cabeçalho, marca, banner, páginas internas e dependências preservados. O formulário de orçamento ficou para a Etapa 4.
 
 ### Validação da Etapa 2
 
@@ -55,6 +71,6 @@ Aprovada visualmente após testes locais em desktop e celular.
 
 - Confirmados o carregamento da imagem do edifício e dos três ícones, o cabeçalho visível durante a rolagem, a navegação para a galeria e a abertura e o fechamento por Escape no menu móvel.
 
-### Pendências da Etapa 1
+### Orçamento na Etapa 1
 
-- O site atual não possui uma área de orçamento. “Solicitar orçamento” está desabilitado com uma mensagem visível. Para ativá-lo, é necessário definir um destino aprovado.
+- Nesta etapa, “Solicitar orçamento” ficou desabilitado com uma mensagem visível. O fluxo demonstrativo entrou na Etapa 4.

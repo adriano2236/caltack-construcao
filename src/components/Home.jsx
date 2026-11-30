@@ -4,6 +4,7 @@ import { FiArrowRight, FiAward, FiClipboard, FiShield, FiTarget } from "react-ic
 import Hero from "./Hero";
 import Cards from "./Cards";
 import Footer from "./Footer";
+import CommercialSections from "./CommercialSections";
 import "./home.css";
 
 const pillars = [
@@ -65,6 +66,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <CommercialSections />
 
         <section className="home-cta" aria-labelledby="home-cta">
           <div className="home-container home-cta__inner">

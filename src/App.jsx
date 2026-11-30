@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import Header from "./components/Header";
 import Home from "./components/Home";
 import Footer from "./components/Footer";
+import WhatsAppDemo from "./components/WhatsAppDemo";
 const Trabalhos = lazy(() => import("./pages/Trabalhos"));
 const Servicos = lazy(() => import("./pages/Servicos"));
 const QuemSomos = lazy(() => import("./pages/QuemSomos"));
@@ -62,6 +63,7 @@ function App() {
         </Routes>
       </Suspense>
       {location.pathname !== "/" && <Footer />}
+      <WhatsAppDemo />
     </>
   );
 }

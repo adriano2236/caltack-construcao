@@ -1,0 +1,156 @@
+.whatsapp-demo {
+  position: fixed;
+  z-index: 9;
+  inset-inline-end: max(0.85rem, env(safe-area-inset-right));
+  inset-block-end: max(0.85rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 2rem;
+  background: #142737;
+  color: var(--ivory);
+  box-shadow: var(--shadow);
+  font: 700 0.8rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.whatsapp-demo svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--gold);
+}
+
+.interaction-dialog {
+  box-sizing: border-box;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: #142737;
+  color: var(--ivory);
+}
+
+.interaction-dialog::backdrop {
+  background: rgb(17 24 32 / 80%);
+}
+
+.whatsapp-dialog {
+  width: 27rem;
+}
+
+.whatsapp-dialog h2 {
+  margin: 0;
+}
+
+.whatsapp-dialog p {
+  line-height: 1.6;
+}
+
+.whatsapp-dialog button {
+  border: 0;
+  font: 700 1rem/1.3 var(--font-body);
+  cursor: pointer;
+}
+
+.whatsapp-demo:focus-visible,
+.interaction-dialog button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.gallery-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--steel);
+  cursor: zoom-in;
+}
+
+.gallery-image-button span {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem auto;
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius);
+  background: #142737;
+  color: var(--ivory);
+}
+
+.gallery-image-button:is(:hover, :focus-visible) span {
+  background: var(--gold);
+  color: var(--graphite);
+}
+
+.gallery-image-button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.gallery-dialog {
+  width: min(56rem, 100%);
+}
+
+.gallery-dialog__header,
+.gallery-dialog__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gallery-dialog .gallery-dialog__header h2 {
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  letter-spacing: normal;
+}
+
+.gallery-dialog > img {
+  display: block;
+  width: 100%;
+  height: min(62dvh, 34rem);
+  margin-block: 0.65rem;
+  background: var(--graphite);
+  object-fit: contain;
+}
+
+.gallery-dialog__navigation p {
+  margin: 0;
+  text-align: center;
+}
+
+.gallery-control {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line-on-dark);
+  border-radius: var(--radius);
+  background: var(--steel);
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+.gallery-control:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gallery-control:not(:disabled):hover {
+  background: var(--gold);
+  color: var(--graphite);
+}
+
+.gallery-control svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}

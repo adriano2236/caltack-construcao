@@ -87,12 +87,13 @@ function Header() {
               </li>
             ))}
           </ul>
-          <ul className="site-nav__social" aria-label="Ícones de redes sociais">
+          <ul className="site-nav__social" aria-label="Redes sociais ilustrativas">
             {socialIcons.map(([name, label]) => (
               <li key={name}>
                 <img
                   src={`${import.meta.env.BASE_URL}icon-${name}.png`}
-                  alt={label}
+                  alt={`${label} (ilustrativo)`}
+                  title={`${label} · Ícone ilustrativo`}
                   width="19"
                   height="19"
                 />
