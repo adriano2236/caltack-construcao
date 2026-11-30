@@ -1,0 +1,155 @@
+:root {
+  --surface-shadow: 0 0.3rem 0.9rem rgb(17 24 32 / 7%);
+  --surface-shadow-hover: 0 0.7rem 1.6rem rgb(17 24 32 / 13%);
+}
+
+:is(.home-card, .home-pillars li, .internal-card, .internal-panel, .commercial-faq details) {
+  box-shadow: var(--surface-shadow);
+}
+
+:is(.home-card, .internal-card, .internal-panel, .commercial-faq details) {
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.home-project {
+  box-shadow: var(--surface-shadow-hover);
+}
+
+:is(.home-project__image, .gallery-image-button) img {
+  transition: transform var(--transition);
+}
+
+.home-project__image,
+.gallery-image-button {
+  overflow: hidden;
+}
+
+:is(.home-gallery-link, .hero__button, .gallery-control, .whatsapp-demo, .back-to-top) {
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition), box-shadow var(--transition);
+}
+
+:is(.home-gallery-link, .hero__button, .gallery-control, .whatsapp-demo, .back-to-top):active:not(:disabled) {
+  box-shadow: inset 0 0 0 2px rgb(17 24 32 / 36%);
+}
+
+.internal-back,
+.home-footer nav a {
+  text-decoration-color: transparent;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+:is(.internal-back, .home-footer nav a):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.22em;
+}
+
+.commercial-faq summary {
+  transition: background-color var(--transition);
+}
+
+.commercial-faq summary::after {
+  transition: transform var(--transition);
+}
+
+.commercial-faq summary:focus-visible {
+  border-radius: var(--radius);
+}
+
+.floating-actions {
+  position: fixed;
+  z-index: 9;
+  inset-inline-end: max(0.85rem, env(safe-area-inset-right));
+  inset-block-end: max(0.85rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.floating-actions > :is(button, dialog) {
+  pointer-events: auto;
+}
+
+.back-to-top {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: #142737;
+  color: var(--ivory);
+  box-shadow: var(--surface-shadow-hover);
+  cursor: pointer;
+}
+
+.back-to-top:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+
+.back-to-top svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+:is(.back-to-top, .whatsapp-demo):is(:hover, :focus-visible) {
+  background: var(--steel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.home-card, .internal-card, .internal-panel, .commercial-faq details):hover {
+    box-shadow: var(--surface-shadow-hover);
+  }
+
+  .commercial-faq summary:hover {
+    background: rgb(212 160 77 / 12%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-dialog[open] {
+    animation: gallery-enter 220ms ease-out;
+  }
+
+  .gallery-dialog[open]::backdrop {
+    animation: backdrop-enter 200ms ease-out;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .commercial-faq details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+    }
+
+    .commercial-faq details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-project__image:hover img,
+  .gallery-image-button:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes gallery-enter {
+  from {
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+@keyframes backdrop-enter {
+  from { opacity: 0; }
+}
