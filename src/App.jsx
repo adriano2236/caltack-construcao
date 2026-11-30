@@ -5,6 +5,7 @@ import Home from "./components/Home";
 import Footer from "./components/Footer";
 import WhatsAppDemo from "./components/WhatsAppDemo";
 import BackToTop from "./components/BackToTop";
+import PageMetadata from "./components/PageMetadata";
 import "./polish.css";
 const Trabalhos = lazy(() => import("./pages/Trabalhos"));
 const Servicos = lazy(() => import("./pages/Servicos"));
@@ -39,6 +40,14 @@ function SmoothScroll() {
   return null;
 }
 
+function skipToContent(event) {
+  const main = document.getElementById("conteudo");
+  if (!main) return;
+  event.preventDefault();
+  main.scrollIntoView({ block: "start" });
+  main.focus({ preventScroll: true });
+}
+
 function App() {
   const location = useLocation();
   const navigationType = useNavigationType();
@@ -57,7 +66,9 @@ function App() {
 
   return (
     <>
+      <PageMetadata />
       <SmoothScroll />
+      <a className="skip-link" href="#conteudo" onClick={skipToContent}>Ir para o conteúdo</a>
       <Header />
 
       <Suspense fallback={null}>
@@ -68,8 +79,8 @@ function App() {
           <Route path="/diferencial" element={<Diferencial />} />
           <Route path="/trabalhos" element={<Trabalhos />} />
         </Routes>
+        {location.pathname !== "/" && <Footer />}
       </Suspense>
-      {location.pathname !== "/" && <Footer />}
       <div className="floating-actions">
         <BackToTop />
         <WhatsAppDemo />

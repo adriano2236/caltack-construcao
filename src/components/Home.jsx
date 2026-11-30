@@ -1,3 +1,4 @@
+import ProjectImage from "./ProjectImage";
 import { createElement } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiAward, FiClipboard, FiShield, FiTarget } from "react-icons/fi";
@@ -28,7 +29,7 @@ export default function Home() {
 
   return (
     <div className="home">
-      <main ref={mainRef}>
+      <main id="conteudo" tabIndex={-1} ref={mainRef}>
         <Hero />
         <section className="home-container home-section" aria-labelledby="home-intro">
           <div className="home-intro">
@@ -44,7 +45,7 @@ export default function Home() {
         <section className="home-container" aria-labelledby="home-projects">
           <div className="home-project">
             <div className="home-project__image">
-              <img src={import.meta.env.BASE_URL + "obra2.jpg"} alt="" loading="lazy" />
+              <ProjectImage image="obra2" alt="" sizes="(max-width: 700px) 90vw, 600px" />
             </div>
             <div className="home-project__body">
               <h2 id="home-projects">Projetos e Obras</h2>

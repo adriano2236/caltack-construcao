@@ -1,3 +1,4 @@
+import ProjectImage from "../components/ProjectImage";
 import InternalPage from "./InternalPage";
 
 export default function QuemSomos() {
@@ -5,10 +6,10 @@ export default function QuemSomos() {
     <InternalPage
       title="Quem Somos"
       description="Conheça a proposta institucional da Caltack Construção, marca fictícia criada para um portfólio de construção civil."
-      image="obra1.jpg"
+      image="obra1"
     >
       <section className="internal-wrap internal-section internal-split" aria-labelledby="about-title">
-        <img src={import.meta.env.BASE_URL + "obra2.jpg"} alt="Profissionais com capacetes acompanham uma obra em andamento" loading="lazy" />
+        <ProjectImage image="obra2" alt="Profissionais com capacetes acompanham uma obra em andamento" sizes="(max-width: 700px) 90vw, 600px" />
         <div>
           <h2 id="about-title">Uma proposta para a construção civil</h2>
           <p>O projeto apresenta uma construtora voltada a obras residenciais e comerciais, com serviços que vão da construção à reforma e ao acabamento.</p>

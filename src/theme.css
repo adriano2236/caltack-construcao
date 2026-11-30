@@ -33,3 +33,29 @@ body {
     --transition: 0s;
   }
 }
+
+#conteudo {
+  scroll-margin-top: var(--header-height);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 11;
+  inset: 0.5rem auto auto var(--gutter);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  background: var(--gold);
+  color: var(--graphite);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}
+
+:where(.project-image) {
+  height: auto;
+}

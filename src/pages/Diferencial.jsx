@@ -1,3 +1,4 @@
+import ProjectImage from "../components/ProjectImage";
 import { createElement } from "react";
 import { FiAward, FiClipboard, FiShield, FiTarget } from "react-icons/fi";
 import InternalPage from "./InternalPage";
@@ -14,10 +15,10 @@ export default function Diferencial() {
     <InternalPage
       title="Nosso Diferencial"
       description="Quatro princípios orientam a proposta da Caltack para organizar o trabalho e conduzir cada etapa de uma obra."
-      image="obra6.jpg"
+      image="obra6"
     >
       <section className="internal-wrap internal-section internal-split internal-split--pillars" aria-labelledby="approach-title">
-        <img src={import.meta.env.BASE_URL + "obra4.jpg"} alt="Mãos analisam plantas ao lado de um capacete de segurança" loading="lazy" />
+        <ProjectImage image="obra4" alt="Mãos analisam plantas ao lado de um capacete de segurança" sizes="(max-width: 700px) 90vw, 600px" />
         <div>
           <h2 id="approach-title">Do canteiro à entrega</h2>
           <ul className="internal-pillars">

@@ -145,7 +145,7 @@
 .site-nav__links a:hover,
 .site-nav__links a[aria-current="page"] {
   color: var(--gold);
-  background: rgb(244 241 235 / 7%);
+  background: rgb(244 241 235 / 3%);
 }
 
 .site-header :focus-visible {

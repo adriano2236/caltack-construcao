@@ -1,8 +1,27 @@
 # Caltack Construção — modernização do portfólio
 
+## Etapa 6
+
+Revisão técnica concluída na branch `feat/modernizacao-portfolio-v2`, a partir de `f52b41f`, com a árvore de trabalho limpa no início. Aguardando aprovação.
+
+- O build padrão gera HTML com título, descrição, canônica e Open Graph por rota. O build GitHub Pages compartilha a página inicial e usa navegação por hash. Ambos geram sitemap, robots.txt e favicon da Caltack.
+- Imagens WebP responsivas, dimensões definidas e carregamento sob demanda nas seções secundárias. A imagem principal ficou 48% menor na versão desktop e 77% menor na versão móvel, em relação ao JPEG original. As rotas com HTML próprio antecipam a imagem principal. O rodapé das páginas internas é renderizado junto com a rota, evitando deslocamento durante o carregamento.
+- Adicionado um link para pular ao conteúdo. O contraste do selo do banner móvel e do item ativo do menu foi ajustado. A abertura da galeria manteve o movimento e passou a preservar a opacidade do texto.
+- Dependências atualizadas dentro das versões principais existentes. Removida a cópia legada e sem uso do Lenis.
+
+### Validação da Etapa 6
+
+- Lint e builds padrão e GitHub Pages passaram. Verificados em servidor local o HTML inicial, Open Graph, canônicas, favicon, sitemaps, robots.txt e o arquivo de fallback do Netlify.
+- Cinco rotas dos dois builds testadas em oito larguras de 320 a 1440 px sem rolagem horizontal. Verificados links, imagens, filtros, galeria, formulário, FAQ, WhatsApp demonstrativo, retorno ao topo e movimento reduzido.
+- Axe sem violações nas cinco páginas em 360, 768 e 1440 px e nos estados testados de menu e modais. O contraste sobre as imagens dos banners foi verificado por amostragem de pixels. Testados também foco, Escape e navegação por teclado.
+- `npm audit` passou de 36 ocorrências para zero. A varredura por padrões de chaves e tokens no histórico Git local não encontrou correspondências. O formulário não enviou os dados de teste nem alterou cookies ou armazenamento local e de sessão.
+- Lighthouse móvel 13.6.0 no build padrão local. Desempenho de 92/100 na inicial e 93/100 na galeria, com LCP de 3,3 s e 3,0 s, respectivamente. CLS de 0 e 0. Acessibilidade, boas práticas e SEO receberam 100/100 nas duas páginas.
+
+A validação de hospedagem ocorreu nos builds locais. A configuração e os endereços públicos devem ser conferidos no ambiente implantado quando houver autorização para publicar.
+
 ## Etapa 5
 
-Implementada na branch `feat/modernizacao-portfolio-v2` a partir de `74f331f`. Aguardando aprovação visual e autorização para push.
+Concluída localmente no commit `f52b41f`, a partir de `74f331f`.
 
 - Os elementos abaixo da primeira tela recebem uma entrada discreta ao aparecer na área visível. O efeito ocorre uma vez por visita à página.
 - Cards, links e botões receberam ajustes de sombras e estados de interação. As imagens de projetos ganham uma ampliação discreta ao passar o mouse, dentro dos limites dos cards.

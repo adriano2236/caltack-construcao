@@ -6,7 +6,7 @@
   background-color: var(--steel);
   background-image:
     linear-gradient(90deg, var(--graphite), rgb(17 24 32 / 89%) 34%, rgb(17 24 32 / 72%) 58%, rgb(17 24 32 / 16%)),
-    url("/predio.jpg");
+    url("/predio.webp");
   background-size: cover;
   background-position: center, center 46%;
 }
@@ -104,8 +104,8 @@
   .hero {
     min-height: auto;
     background-image:
-      linear-gradient(90deg, rgb(17 24 32 / 94%), rgb(17 24 32 / 69%)),
-      url("/predio.jpg");
+      linear-gradient(90deg, rgb(17 24 32 / 94%), rgb(17 24 32 / 75%)),
+      url("/predio-mobile.webp");
     background-position: center, 58% center;
   }
 }
