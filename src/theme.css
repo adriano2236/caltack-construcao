@@ -1,0 +1,35 @@
+:root {
+  --graphite: #111820;
+  --steel: #243746;
+  --gold: #D4A04D;
+  --ivory: #F4F1EB;
+  --line-on-dark: rgb(244 241 235 / 28%);
+  --text-muted-on-dark: rgb(244 241 235 / 82%);
+  --font-body: "Aptos", "Segoe UI", system-ui, sans-serif;
+  --content-width: 80rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --radius: 0.4rem;
+  --shadow: 0 0.75rem 2rem rgb(17 24 32 / 24%);
+  --transition: 200ms ease;
+  --header-height: 4.25rem;
+
+  font-family: var(--font-body);
+  color: var(--graphite);
+  background: var(--ivory);
+}
+
+body {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --header-height: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+  }
+}
